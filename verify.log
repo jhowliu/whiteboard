@@ -1,0 +1,582 @@
+$ npm run lint
+exit code: 0
+stdout:
+
+> whiteboard@0.0.0 lint
+> eslint .
+
+stderr:
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ npm run typecheck
+exit code: 0
+stdout:
+
+> whiteboard@0.0.0 typecheck
+> tsc -b
+
+stderr:
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ npm test
+exit code: 0
+stdout:
+
+> whiteboard@0.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/workspace[39m
+
+ [32m✓[39m src/sync/engine.test.ts [2m([22m[2m27 tests[22m[2m)[22m[33m 666[2mms[22m[39m
+ [32m✓[39m src/App.auth.test.tsx [2m([22m[2m23 tests[22m[2m)[22m[33m 1016[2mms[22m[39m
+   [32m✓[39m local-only mode (no Supabase env vars) [2m(4)[22m
+     [33m[2m✓[22m[39m renders the app without a 登入 button when neither variable is set[33m 377[2mms[22m[39m
+ [32m✓[39m src/scripts/journey-gif.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 233[2mms[22m[39m
+ [32m✓[39m src/engine/engine.lassoMarks.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m src/storage/repository.test.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+ [32m✓[39m src/pwa/pwa.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2185[2mms[22m[39m
+ [32m✓[39m src/boards/BoardThumbnail.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m src/engine/pdfExport.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 65[2mms[22m[39m
+ [32m✓[39m src/engine/engine.videoMark.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/engine/engine.minimap.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m src/storage/outbox.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m src/storage/pendingWrites.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/storage/migration.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/sync/memoryBackend.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/video/youtube.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m src/storage/pdf.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/engine/camera.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m src/sync/supabaseBackend.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/engine/history.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/scripts/journey-gif-lib.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/video/youtubeUrl.test.ts [2m([22m[2m58 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/engine/pdfLayout.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/engine/lasso.test.ts [2m([22m[2m37 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/boards/thumbnailCache.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/engine/videoMark.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/engine/minimap.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/engine/eraser.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/video/autoMark.test.ts [2m([22m[2m15 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/landing.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/scripts/e2e-helpers.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m src/engine/stroke.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m src/boards/thumbnail.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m supabase/tests/schema.test.ts [2m([22m[2m113 tests[22m[2m)[22m[33m 67974[2mms[22m[39m
+   [32m✓[39m supabase migrations [2m(113)[22m
+     [32m✓[39m files [2m(2)[22m
+       [33m[2m✓[22m[39m are named <version>_<name>.sql so `supabase db push` picks them up[33m 1195[2mms[22m[39m
+       [33m[2m✓[22m[39m apply cleanly after the stub and create all four tables[33m 882[2mms[22m[39m
+     [32m✓[39m schema [2m(35)[22m
+       [33m[2m✓[22m[39m boards has uuid id/owner_id and a non-null timestamptz synced_at[33m 789[2mms[22m[39m
+       [33m[2m✓[22m[39m strokes has uuid id/owner_id and a non-null timestamptz synced_at[33m 921[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_files has uuid id/owner_id and a non-null timestamptz synced_at[33m 823[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_pages has uuid id/owner_id and a non-null timestamptz synced_at[33m 757[2mms[22m[39m
+       [33m[2m✓[22m[39m videos has uuid id/owner_id and a non-null timestamptz synced_at[33m 763[2mms[22m[39m
+       [33m[2m✓[22m[39m video_marks has uuid id/owner_id and a non-null timestamptz synced_at[33m 642[2mms[22m[39m
+       [33m[2m✓[22m[39m boards mirrors the Dexie Board with bigint epoch-ms times[33m 597[2mms[22m[39m
+       [33m[2m✓[22m[39m strokes stores points as jsonb and bbox as four double precision columns[33m 583[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_files holds metadata only — no blob column[33m 620[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_pages mirrors the Dexie PdfPage in snake_case[33m 603[2mms[22m[39m
+       [33m[2m✓[22m[39m videos mirrors the Dexie Video in snake_case[33m 597[2mms[22m[39m
+       [33m[2m✓[22m[39m video_marks mirrors the Dexie VideoMark in snake_case[33m 598[2mms[22m[39m
+       [33m[2m✓[22m[39m stores and returns a video and video_mark round-trip (including t = 0 and negative world coords)[33m 590[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects invalid videos.external_id, videos.provider, and negative video_marks.t[33m 613[2mms[22m[39m
+       [33m[2m✓[22m[39m enforces foreign keys on videos.board_id and video_marks.(board_id, video_id)[33m 600[2mms[22m[39m
+       [33m[2m✓[22m[39m stores and returns a stroke round-trip (points jsonb, bbox, epoch ms)[33m 577[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects a duplicate client id[33m 580[2mms[22m[39m
+       [33m[2m✓[22m[39m boards defaults owner_id to auth.uid()[33m 581[2mms[22m[39m
+       [33m[2m✓[22m[39m strokes defaults owner_id to auth.uid()[33m 593[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_files defaults owner_id to auth.uid()[33m 581[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_pages defaults owner_id to auth.uid()[33m 587[2mms[22m[39m
+       [33m[2m✓[22m[39m videos defaults owner_id to auth.uid()[33m 584[2mms[22m[39m
+       [33m[2m✓[22m[39m video_marks defaults owner_id to auth.uid()[33m 576[2mms[22m[39m
+       [33m[2m✓[22m[39m boards.owner_id references auth.users[33m 575[2mms[22m[39m
+       [33m[2m✓[22m[39m strokes.owner_id references auth.users[33m 576[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_files.owner_id references auth.users[33m 567[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_pages.owner_id references auth.users[33m 586[2mms[22m[39m
+       [33m[2m✓[22m[39m videos.owner_id references auth.users[33m 588[2mms[22m[39m
+       [33m[2m✓[22m[39m video_marks.owner_id references auth.users[33m 578[2mms[22m[39m
+       [33m[2m✓[22m[39m boards has an (owner_id, synced_at) index[33m 585[2mms[22m[39m
+       [33m[2m✓[22m[39m strokes has an (owner_id, synced_at) index[33m 583[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_files has an (owner_id, synced_at) index[33m 600[2mms[22m[39m
+       [33m[2m✓[22m[39m pdf_pages has an (owner_id, synced_at) index[33m 590[2mms[22m[39m
+       [33m[2m✓[22m[39m videos has an (owner_id, synced_at) index[33m 587[2mms[22m[39m
+       [33m[2m✓[22m[39m video_marks has an (owner_id, synced_at) index[33m 588[2mms[22m[39m
+     [32m✓[39m row level security [2m(37)[22m
+       [33m[2m✓[22m[39m is enabled on boards[33m 566[2mms[22m[39m
+       [33m[2m✓[22m[39m is enabled on strokes[33m 572[2mms[22m[39m
+       [33m[2m✓[22m[39m is enabled on pdf_files[33m 578[2mms[22m[39m
+       [33m[2m✓[22m[39m is enabled on pdf_pages[33m 564[2mms[22m[39m
+       [33m[2m✓[22m[39m is enabled on videos[33m 574[2mms[22m[39m
+       [33m[2m✓[22m[39m is enabled on video_marks[33m 569[2mms[22m[39m
+       [33m[2m✓[22m[39m lets user A insert and select their own boards and strokes[33m 584[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s boards rows from user B[33m 569[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s strokes rows from user B[33m 579[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s pdf_files rows from user B[33m 581[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s pdf_pages rows from user B[33m 577[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s videos rows from user B[33m 589[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s video_marks rows from user B[33m 629[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting boards with owner_id = A[33m 603[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting strokes with owner_id = A[33m 582[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting pdf_files with owner_id = A[33m 568[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting pdf_pages with owner_id = A[33m 580[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting videos with owner_id = A[33m 562[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects user B inserting video_marks with owner_id = A[33m 579[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects boards inserts with no signed-in user[33m 563[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects strokes inserts with no signed-in user[33m 585[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects pdf_files inserts with no signed-in user[33m 573[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects pdf_pages inserts with no signed-in user[33m 573[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects videos inserts with no signed-in user[33m 590[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects video_marks inserts with no signed-in user[33m 563[2mms[22m[39m
+       [33m[2m✓[22m[39m shows nothing when no user is signed in[33m 568[2mms[22m[39m
+       [33m[2m✓[22m[39m lets A update their own board[33m 567[2mms[22m[39m
+       [33m[2m✓[22m[39m does not let B update A’s board[33m 580[2mms[22m[39m
+       [33m[2m✓[22m[39m does not let A hand their board over to B[33m 571[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on boards: even the owner cannot delete[33m 589[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on strokes: even the owner cannot delete[33m 581[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on pdf_files: even the owner cannot delete[33m 579[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on pdf_pages: even the owner cannot delete[33m 583[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on videos: even the owner cannot delete[33m 571[2mms[22m[39m
+       [33m[2m✓[22m[39m has no delete policy on video_marks: even the owner cannot delete[33m 597[2mms[22m[39m
+       [33m[2m✓[22m[39m grants select/insert/update but not delete on videos to authenticated, and blocks B from tombstoning A[33m 593[2mms[22m[39m
+       [33m[2m✓[22m[39m grants select/insert/update but not delete on video_marks to authenticated, and blocks B from tombstoning A[33m 595[2mms[22m[39m
+     [32m✓[39m stroke immutability [2m(15)[22m
+       [33m[2m✓[22m[39m rejects updating points[33m 596[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating color[33m 596[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating size[33m 579[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating tool[33m 577[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating bbox[33m 585[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating board_id[33m 572[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects updating created_at[33m 568[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects changing points together with the tombstone[33m 596[2mms[22m[39m
+       [33m[2m✓[22m[39m allows setting deleted_at once, from null to a value[33m 573[2mms[22m[39m
+       [33m[2m✓[22m[39m allows a tombstone at epoch 0[33m 584[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects setting deleted_at a second time[33m 588[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects re-setting deleted_at to the same value[33m 596[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects clearing deleted_at[33m 581[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects an update that leaves deleted_at null[33m 575[2mms[22m[39m
+       [33m[2m✓[22m[39m is enforced even for the database owner[33m 588[2mms[22m[39m
+     [32m✓[39m video immutability [2m(3)[22m
+       [33m[2m✓[22m[39m rejects updating any non-deleted_at column or changing a column together with deleted_at[33m 575[2mms[22m[39m
+       [33m[2m✓[22m[39m allows setting deleted_at once (including epoch 0) and rejects a second tombstone or clearing[33m 586[2mms[22m[39m
+       [33m[2m✓[22m[39m is enforced even for the database owner[33m 586[2mms[22m[39m
+     [32m✓[39m video_marks immutability [2m(3)[22m
+       [33m[2m✓[22m[39m rejects updating any non-deleted_at column or changing coordinates together with deleted_at[33m 591[2mms[22m[39m
+       [33m[2m✓[22m[39m allows setting deleted_at once (including epoch 0) and rejects a second tombstone or clearing[33m 583[2mms[22m[39m
+       [33m[2m✓[22m[39m is enforced even for the database owner[33m 579[2mms[22m[39m
+     [32m✓[39m synced_at [2m(11)[22m
+       [33m[2m✓[22m[39m is set by the server on boards insert, ignoring a client value[33m 573[2mms[22m[39m
+       [33m[2m✓[22m[39m is set by the server on strokes insert, ignoring a client value[33m 589[2mms[22m[39m
+       [33m[2m✓[22m[39m is set by the server on pdf_files insert, ignoring a client value[33m 566[2mms[22m[39m
+       [33m[2m✓[22m[39m is set by the server on pdf_pages insert, ignoring a client value[33m 590[2mms[22m[39m
+       [33m[2m✓[22m[39m is set by the server on videos insert, ignoring a client value[33m 572[2mms[22m[39m
+       [33m[2m✓[22m[39m is set by the server on video_marks insert, ignoring a client value[33m 569[2mms[22m[39m
+       [33m[2m✓[22m[39m advances on insert: a later row has a later cursor[33m 602[2mms[22m[39m
+       [33m[2m✓[22m[39m advances on a stroke tombstone update[33m 610[2mms[22m[39m
+       [33m[2m✓[22m[39m advances on a videos tombstone update[33m 591[2mms[22m[39m
+       [33m[2m✓[22m[39m advances on a video_marks tombstone update[33m 584[2mms[22m[39m
+       [33m[2m✓[22m[39m advances on a board update, ignoring a client value[33m 618[2mms[22m[39m
+     [32m✓[39m storage [2m(7)[22m
+       [33m[2m✓[22m[39m creates a private pdfs bucket[33m 572[2mms[22m[39m
+       [33m[2m✓[22m[39m lets A insert and read A/<id>.pdf[33m 573[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects A inserting into B’s folder[33m 565[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects an object outside any user folder[33m 570[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects A’s folder in another bucket[33m 564[2mms[22m[39m
+       [33m[2m✓[22m[39m rejects inserts with no signed-in user[33m 574[2mms[22m[39m
+       [33m[2m✓[22m[39m hides A’s object from B[33m 572[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m      Tests [22m [1m[32m585 passed[39m[22m[90m (585)[39m
+[2m   Start at [22m 02:27:01
+[2m   Duration [22m 68.14s[2m (tests 86%, environment 11%, setup 2%, import 1%)[22m
+
+stderr:
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ npm run build
+exit code: 0
+stdout:
+
+> whiteboard@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+transforming...
+✓ 279 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/registerSW.js                           0.13 kB
+dist/manifest.webmanifest                    0.41 kB
+dist/index.html                              0.81 kB │ gzip:   0.43 kB
+dist/assets/pdf.worker.min-B5Yc7dP4.mjs  1,327.59 kB
+dist/assets/index-DfPapijO.css              13.43 kB │ gzip:   3.44 kB
+dist/assets/pdf.worker.min-B7U8ptvh.js       0.06 kB │ gzip:   0.08 kB
+dist/assets/pdf-rELvHkft.js                500.13 kB │ gzip: 152.68 kB
+dist/assets/index-BdSix6Ag.js            1,048.52 kB │ gzip: 361.06 kB
+
+✓ built in 202ms
+
+PWA v2.0.0
+mode      generateSW
+precache  21 entries (1543.59 KiB)
+files generated
+  dist/sw.js
+  dist/workbox-9c191d2f.js
+stderr:
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+$ CI=1 npm run e2e
+exit code: 0
+stdout:
+
+> whiteboard@0.0.0 e2e
+> playwright test && node scripts/journey-gif.mjs
+
+
+
+Running 306 tests using 2 workers
+
+[1/306] [chromium] › e2e/auth.spec.ts:133:1 › a wrong code shows a Traditional Chinese error and keeps the user signed out
+[2/306] [chromium] › e2e/auth.spec.ts:100:1 › sign in with an email code, stay signed in after reload, then sign out
+[3/306] [chromium] › e2e/boards.spec.ts:40:1 › create a board, draw two strokes, reload: same strokes
+[4/306] [chromium] › e2e/boards.spec.ts:57:1 › rename and delete a board; deletion survives reload
+[5/306] [chromium] › e2e/boards.spec.ts:83:1 › strokes on one board do not appear on another
+[6/306] [chromium] › e2e/canvas.spec.ts:28:1 › starts with no strokes and a valid camera
+[7/306] [chromium] › e2e/canvas.spec.ts:37:1 › mounts two stacked canvases in board-root sized by devicePixelRatio with touch-action none
+[8/306] [chromium] › e2e/canvas.spec.ts:109:1 › two pen strokes add two strokes with distinct ids
+[9/306] [chromium] › e2e/canvas.spec.ts:71:1 › a pen stroke adds exactly one stroke with the dispatched pressures preserved
+[10/306] [chromium] › e2e/canvas.spec.ts:124:1 › a mouse stroke draws with pressure 0.5
+[11/306] [chromium] › e2e/canvas.spec.ts:137:1 › a mouse stroke uses pressure 0.5 even when the event reports another pressure
+[12/306] [chromium] › e2e/canvas.spec.ts:149:1 › a one-finger touch drag pans the camera and adds no stroke
+[13/306] [chromium] › e2e/canvas.spec.ts:161:1 › a touch tap adds no stroke
+[14/306] [chromium] › e2e/canvas.spec.ts:171:1 › two touch pointers moving apart increase camera.zoom and add no stroke
+[15/306] [chromium] › e2e/canvas.spec.ts:193:1 › pinch zoom is anchored at the pinch midpoint
+[16/306] [chromium] › e2e/canvas.spec.ts:224:1 › a stroke drawn after panning is stored in world coordinates
+[17/306] [chromium] › e2e/canvas.spec.ts:258:1 › touch is ignored while a pen stroke is in progress
+[18/306] [chromium] › e2e/canvas.spec.ts:286:1 › the wheel pans without zooming or drawing
+[19/306] [chromium] › e2e/canvas.spec.ts:297:1 › ctrl + wheel zooms in and out, clamped to 0.1–8
+[20/306] [chromium] › e2e/canvas.spec.ts:315:1 › ctrl + wheel zoom is anchored at the cursor
+[21/306] [chromium] › e2e/landing.spec.ts:21:1 › a first visit to / opens a new board, and a stroke drawn there survives a reload
+[22/306] [chromium] › e2e/landing.spec.ts:42:1 › after opening board B from the list, / opens board B
+[23/306] [chromium] › e2e/landing.spec.ts:70:1 › after deleting the last opened board, / shows the board list
+[24/306] [chromium] › e2e/landing.spec.ts:87:1 › 「‹ 白板列表」 goes back to the list
+[25/306] [chromium] › e2e/lasso-marks.spec.ts:152:1 › select: lasso around a mark and stroke selects both and bbox contains the mark rect
+[26/306] [chromium] › e2e/lasso-marks.spec.ts:169:1 › move: pen drag inside selection shifts stroke and mark by (+120, +60) under new ids
+[27/306] [chromium] › e2e/lasso-marks.spec.ts:224:1 › undo/redo: one undo restores both stroke and mark; one redo moves both again
+[28/306] [chromium] › e2e/lasso-marks.spec.ts:267:1 › resize: dragging se by (+W, +H) scales mark anchor to anchor + 2*(old - anchor) with t unchanged
+[29/306] [chromium] › e2e/lasso-marks.spec.ts:302:1 › marks only: lasso around only a mark selects it (ids=[], markIds=[id]) and can move it
+[30/306] [chromium] › e2e/lasso-marks.spec.ts:349:1 › sync: moving a mark writes to video_marks and sync-status returns to 已同步
+[31/306] [chromium] › e2e/lasso.spec.ts:101:1 › a pen loop around a stroke selects only that stroke, with its bbox
+[32/306] [chromium] › e2e/lasso.spec.ts:113:1 › a new loop outside the selection box replaces the selection
+[33/306] [chromium] › e2e/lasso.spec.ts:121:1 › dragging the selection moves the stroke by the pointer delta; the other stroke is untouched
+[34/306] [chromium] › e2e/lasso.spec.ts:145:1 › the moved stroke survives a reload; the selection does not
+[35/306] [chromium] › e2e/lasso.spec.ts:163:1 › undo puts the original stroke back and clears the selection; redo moves it again
+[36/306] [chromium] › e2e/lasso.spec.ts:182:1 › zoomed to 2×, a 100 px drag of the selection moves it 50 world px
+[37/306] [chromium] › e2e/lasso.spec.ts:198:1 › a pen tap outside the selection box clears the selection and draws nothing
+[38/306] [chromium] › e2e/lasso.spec.ts:206:1 › Escape clears the selection
+[39/306] [chromium] › e2e/lasso.spec.ts:212:1 › tapping a tool button clears the selection
+[40/306] [chromium] › e2e/lasso.spec.ts:218:1 › colour and size buttons leave the selection and the strokes alone
+[41/306] [chromium] › e2e/lasso.spec.ts:228:1 › a loop around empty paper selects nothing and changes no stroke
+[42/306] [chromium] › e2e/lasso.spec.ts:237:1 › a stroke on a PDF page can be lassoed and moved; the pages do not move
+[43/306] [chromium] › e2e/lasso.spec.ts:263:1 › finger drawing off: one finger pans inside the selection, a pinch zooms, the selection stays
+[44/306] [chromium] › e2e/lasso.spec.ts:280:1 › finger drawing on: a one-finger loop selects, but a palm touch right after a pen event does not
+[45/306] [chromium] › e2e/lasso.spec.ts:296:1 › after a lasso move, sync returns to 已同步 with nothing pending
+[46/306] [chromium] › e2e/lasso.spec.ts:326:1 › resize: dragging the se handle by the box size doubles the stroke about its nw corner
+[47/306] [chromium] › e2e/lasso.spec.ts:348:1 › resize: dragging the nw handle halves the stroke and keeps the se corner in place
+[48/306] [chromium] › e2e/lasso.spec.ts:363:1 › resize: a stroke pair scales ×2 about the union corner, so the gap between them doubles
+[49/306] [chromium] › e2e/lasso.spec.ts:402:1 › resize: undo restores the original points and size; redo scales again; reload keeps it
+[50/306] [chromium] › e2e/lasso.spec.ts:433:1 › resize: a press 5 px inside the se corner starts a resize, not a move
+[51/306] [chromium] › e2e/lasso.spec.ts:446:1 › resize: a drag of zero distance on a handle changes nothing
+[52/306] [chromium] › e2e/lasso.spec.ts:459:1 › resize: a dot has no handles, so a drag where se would be moves the dot
+[53/306] [chromium] › e2e/lasso.spec.ts:481:1 › resize: with finger drawing off, a finger on the handle pans and does not resize
+[54/306] [chromium] › e2e/migration.spec.ts:15:1 › upgrades a version 2 database (native 20) to version 3 (native 30) with existing rows intact
+[55/306] [chromium] › e2e/minimap.spec.ts:41:1 › toggle: off by default, opens, survives reload, closes
+[56/306] [chromium] › e2e/minimap.spec.ts:66:1 › snapshot.viewport is the world rectangle on screen
+[57/306] [chromium] › e2e/minimap.spec.ts:76:1 › jump: tap the stroke on the minimap and the camera comes back to it
+[58/306] [chromium] › e2e/minimap.spec.ts:112:1 › drag: a touch drag on the minimap moves the camera steadily and adds no stroke
+[59/306] [chromium] › e2e/minimap.spec.ts:135:1 › no ink: a pen stroke on the minimap adds no stroke
+[60/306] [chromium] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at phone 390 × 844
+[61/306] [chromium] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at iPad Pro 11 portrait 834 × 1194
+[62/306] [chromium] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at iPad Pro 11 landscape 1194 × 834
+[63/306] [chromium] › e2e/minimap.spec.ts:181:1 › missing board: no minimap toggle or panel
+[64/306] [chromium] › e2e/palm.spec.ts:37:1 › off: a touch right after the pen lifts is a palm and does not pan
+[65/306] [chromium] › e2e/palm.spec.ts:48:1 › off: a touch after the palm window pans by the full distance
+[66/306] [chromium] › e2e/palm.spec.ts:66:1 › off: a hovering pen makes the next touch a palm
+[67/306] [chromium] › e2e/palm.spec.ts:82:1 › off: a resting palm that moves less than 8 px does not pan
+[68/306] [chromium] › e2e/palm.spec.ts:94:1 › on: a finger right after the pen draws nothing, a later finger draws
+[69/306] [chromium] › e2e/pdf-eraser.spec.ts:20:1 › eraser dragged over a page with no strokes leaves the page intact
+[70/306] [chromium] › e2e/pdf-eraser.spec.ts:38:1 › eraser removes a stroke drawn over a page but keeps the page
+[71/306] [chromium] › e2e/pdf-export.spec.ts:17:1 › export menu is absent on a board without PDFs
+[72/306] [chromium] › e2e/pdf-export.spec.ts:21:1 › exporting the imported PDF downloads two-pages-annotated.pdf
+[73/306] [chromium] › e2e/pdf.spec.ts:22:1 › import adds A4 and Letter pages stacked with a 24px gap, both rendered
+[74/306] [chromium] › e2e/pdf.spec.ts:41:1 › pen stroke over page 1 and the pages survive a reload
+[75/306] [chromium] › e2e/pdf.spec.ts:65:1 › one-finger touch drag over a page pans the camera and does not draw or move the page
+[76/306] [chromium] › e2e/pwa.spec.ts:3:1 › page links manifest and apple-touch-icon
+[77/306] [chromium] › e2e/pwa.spec.ts:9:1 › app shell renders offline after the service worker activates
+[78/306] [chromium] › e2e/selection.spec.ts:15:1 › the board screen and its canvas cannot be selected
+[79/306] [chromium] › e2e/selection.spec.ts:32:1 › touchstart and selectstart on the canvas are cancelled
+[80/306] [chromium] › e2e/selection.spec.ts:45:1 › double-clicking the board title selects no text
+[81/306] [chromium] › e2e/smoke.spec.ts:3:1 › app shell loads: the board list at #/ and a board at /
+[82/306] [chromium] › e2e/storage.spec.ts:17:1 › board list: __whiteboardStorage exists without __whiteboard and nothing is pending
+[83/306] [chromium] › e2e/storage.spec.ts:25:1 › freshly loaded board: nothing is pending; after drawing, writes settle back to 0
+[84/306] [chromium] › e2e/sync.spec.ts:5:1 › after signing in and drawing, sync reaches 已同步 with nothing pending
+[85/306] [chromium] › e2e/thumbnails.spec.ts:42:1 › a thumbnail below the fold stays pending until it is scrolled near
+[86/306] [chromium] › e2e/thumbnails.spec.ts:67:1 › a card reopened unchanged is drawn from memory, a changed one from storage
+[87/306] [chromium] › e2e/thumbnails.spec.ts:91:1 › erasing a stroke moves the board to the top and redraws its thumbnail
+[88/306] [chromium] › e2e/tools.spec.ts:64:1 › eraser removes only the crossed stroke, also after reload
+[89/306] [chromium] › e2e/tools.spec.ts:83:1 › undo after an erase restores the same points with a new id; redo removes it again
+[90/306] [chromium] › e2e/tools.spec.ts:101:1 › undoing the draw after undoing an erase removes the restored copy
+[91/306] [chromium] › e2e/tools.spec.ts:112:1 › keyboard shortcuts undo and redo
+[92/306] [chromium] › e2e/tools.spec.ts:127:1 › highlighter stroke is stored with its tool and chosen colour
+[93/306] [chromium] › e2e/tools.spec.ts:139:1 › a touch drag with the eraser selected erases nothing
+[94/306] [chromium] › e2e/tools.spec.ts:147:1 › an erase interrupted by pointercancel can still be undone
+[95/306] [chromium] › e2e/video-automark.spec.ts:106:1 › first stroke while playing places mark left of stroke; no gap adds none; after gap adds second mark
+[96/306] [chromium] › e2e/video-automark.spec.ts:155:1 › timestamp is sampled at pointerdown and rounded to 0.1 s
+[97/306] [chromium] › e2e/video-automark.spec.ts:178:1 › paused video: strokes before playing and after the idle gap while paused add no mark
+[98/306] [chromium] › e2e/video-automark.spec.ts:197:1 › toggle off prevents auto marks after the gap and stays off after reload
+[99/306] [chromium] › e2e/video-automark.spec.ts:235:1 › undo removes both the auto-marked stroke and its mark; redo restores both with new ids
+[100/306] [chromium] › e2e/video-automark.spec.ts:277:1 › eraser and lasso while playing add no mark and do not reset the idle gap
+[101/306] [chromium] › e2e/video-automark.spec.ts:316:1 › highlighter and finger touch (with finger drawing on) trigger auto marks and update idle time
+[102/306] [chromium] › e2e/video-automark.spec.ts:352:1 › tapping an existing mark while playing jumps without creating an auto mark or resetting idle state
+[103/306] [chromium] › e2e/video-marks.spec.ts:101:1 › ⏱: inserts a mark with rounded time, active videoId, and anchor inside viewport
+[104/306] [chromium] › e2e/video-marks.spec.ts:121:1 › ⏱: button is disabled until the player is ready
+[105/306] [chromium] › e2e/video-marks.spec.ts:134:1 › pen tap: jumps video to mark time, plays, and adds no stroke
+[106/306] [chromium] › e2e/video-marks.spec.ts:151:1 › mouse tap: jumps video to mark time, plays, and adds no stroke
+[107/306] [chromium] › e2e/video-marks.spec.ts:168:1 › touch tap: with 手指繪圖 off, seeks after palm wait and leaves camera unchanged
+[108/306] [chromium] › e2e/video-marks.spec.ts:191:1 › touch tap: with 手指繪圖 on seeks without drawing; palm window still rejects touch right after pen
+[109/306] [chromium] › e2e/video-marks.spec.ts:224:1 › collapsed panel: tapping a mark re-opens the panel, seeks, and plays
+[110/306] [chromium] › e2e/video-marks.spec.ts:245:1 › drag from a mark: pen drag by (+80, 0) in 8 steps adds 1 stroke and no new seek
+[111/306] [chromium] › e2e/video-marks.spec.ts:261:1 › lasso tool: tapping a mark does not jump the video
+[112/306] [chromium] › e2e/video-marks.spec.ts:276:1 › stacking: repeated ⏱ taps step down by 32 world px, capped at 10 moves
+[113/306] [chromium] › e2e/video-marks.spec.ts:298:1 › eraser: erasing across the mark removes it; undo restores with new id and same t/x/y; redo removes again
+[114/306] [chromium] › e2e/video-marks.spec.ts:327:1 › eraser: one sweep erasing a stroke and a mark undoes both in a single undo
+[115/306] [chromium] › e2e/video-marks.spec.ts:350:1 › undo ⏱: undo right after ⏱ removes the mark
+[116/306] [chromium] › e2e/video-marks.spec.ts:360:1 › reload: marks survive reload with the same t, x and y
+[117/306] [chromium] › e2e/video-marks.spec.ts:380:1 › removed video: mark stays in videoMarks and tapping it adds no seek
+[118/306] [chromium] › e2e/video-marks.spec.ts:424:1 › switching videos: tapping a mark of video 1 while video 2 is active switches player and seeks
+[119/306] [chromium] › e2e/video-marks.spec.ts:448:1 › zoom: after zooming to ~2x with ctrl + wheel, tapping the mark at its new screen position still seeks
+[120/306] [chromium] › e2e/video-marks.spec.ts:477:1 › sync: ⏱ pushes a POST write to video_marks and sync-status returns to 已同步
+[121/306] [chromium] › e2e/video.spec.ts:55:1 › open: toggle sits after minimap, opens panel, persists across reload, and closes
+[122/306] [chromium] › e2e/video.spec.ts:112:1 › layout: docks beside canvas in landscape and above in portrait without overlapping UI
+[123/306] [chromium] › e2e/video.spec.ts:147:1 › add and reload: pastes a YouTube link with start time, persists one row across reload
+[124/306] [chromium] › e2e/video.spec.ts:184:1 › bad link: shows alert and stores nothing
+[125/306] [chromium] › e2e/video.spec.ts:195:1 › unembeddable: shows alert and stores nothing
+[126/306] [chromium] › e2e/video.spec.ts:205:1 › two videos: video-select appears with 2 options, switches active video, and reload activates newest
+[127/306] [chromium] › e2e/video.spec.ts:241:1 › remove: tombstones the active video without confirmation and shows URL form when none left
+[128/306] [chromium] › e2e/video.spec.ts:269:1 › collapse: pauses playback and keeps the mounted player position while the board stays open
+[129/306] [chromium] › e2e/video.spec.ts:294:1 › lazy load: never requests the YouTube script when closed or without videos
+[130/306] [chromium] › e2e/video.spec.ts:322:1 › offline: script load failure shows status message while select and remove still work
+[131/306] [chromium] › e2e/video.spec.ts:355:1 › drawing: with the panel open, a pen stroke at the canvas centre adds 1 stroke
+[132/306] [chromium] › e2e/video.spec.ts:370:1 › sync: adding a video pushes a POST to videos and reaches 已同步
+[133/306] [chromium] › e2e/video.spec.ts:388:1 › missing board: no video panel toggle or panel
+[134/306] [chromium] › e2e/finger-draw.spec.ts:27:1 › first visit: finger drawing is on, toggle reflects it
+[135/306] [chromium] › e2e/finger-draw.spec.ts:33:1 › a pen stroke turns finger drawing off and it stays off after reload
+[136/306] [chromium] › e2e/finger-draw.spec.ts:49:1 › a mouse stroke does not turn finger drawing off
+[137/306] [chromium] › e2e/finger-draw.spec.ts:59:1 › the user can turn it back on after a pen turned it off; the choice persists
+[138/306] [chromium] › e2e/finger-draw.spec.ts:73:1 › a stored setting survives reload and is not overridden
+[139/306] [chromium] › e2e/finger-draw.spec.ts:83:1 › a broken localStorage is ignored
+[140/306] [chromium] › e2e/finger-draw.spec.ts:98:1 › on: a one-finger drag adds exactly one stroke and does not pan
+[141/306] [chromium] › e2e/finger-draw.spec.ts:110:1 › on: a finger draws with the highlighter
+[142/306] [chromium] › e2e/finger-draw.spec.ts:118:1 › on: a finger with the eraser erases a stroke
+[143/306] [chromium] › e2e/finger-draw.spec.ts:128:1 › on: two fingers moving apart zoom in and add no stroke
+[144/306] [chromium] › e2e/finger-draw.spec.ts:137:1 › on: a second finger during a finger stroke discards it, nothing is saved
+[145/306] [chromium] › e2e/finger-draw.spec.ts:163:1 › off: a one-finger drag pans and adds no stroke
+[146/306] [chromium] › e2e/finger-draw.spec.ts:174:1 › off: two fingers still pinch-zoom
+[147/306] [chromium] › e2e/finger-draw.spec.ts:183:1 › on: touch is still ignored while a pen stroke is in progress
+[148/306] [chromium] › e2e/finger-draw.spec.ts:198:1 › on: a second finger during a finger eraser gesture restores erased strokes, also after reload
+[149/306] [webkit-ipad] › e2e/auth.spec.ts:100:1 › sign in with an email code, stay signed in after reload, then sign out
+[150/306] [webkit-ipad] › e2e/auth.spec.ts:133:1 › a wrong code shows a Traditional Chinese error and keeps the user signed out
+[151/306] [webkit-ipad] › e2e/boards.spec.ts:40:1 › create a board, draw two strokes, reload: same strokes
+[152/306] [webkit-ipad] › e2e/boards.spec.ts:57:1 › rename and delete a board; deletion survives reload
+[153/306] [webkit-ipad] › e2e/boards.spec.ts:83:1 › strokes on one board do not appear on another
+[154/306] [webkit-ipad] › e2e/canvas.spec.ts:28:1 › starts with no strokes and a valid camera
+[155/306] [webkit-ipad] › e2e/canvas.spec.ts:37:1 › mounts two stacked canvases in board-root sized by devicePixelRatio with touch-action none
+[156/306] [webkit-ipad] › e2e/canvas.spec.ts:71:1 › a pen stroke adds exactly one stroke with the dispatched pressures preserved
+[157/306] [webkit-ipad] › e2e/canvas.spec.ts:109:1 › two pen strokes add two strokes with distinct ids
+[158/306] [webkit-ipad] › e2e/canvas.spec.ts:124:1 › a mouse stroke draws with pressure 0.5
+[159/306] [webkit-ipad] › e2e/canvas.spec.ts:137:1 › a mouse stroke uses pressure 0.5 even when the event reports another pressure
+[160/306] [webkit-ipad] › e2e/canvas.spec.ts:149:1 › a one-finger touch drag pans the camera and adds no stroke
+[161/306] [webkit-ipad] › e2e/canvas.spec.ts:161:1 › a touch tap adds no stroke
+[162/306] [webkit-ipad] › e2e/canvas.spec.ts:171:1 › two touch pointers moving apart increase camera.zoom and add no stroke
+[163/306] [webkit-ipad] › e2e/canvas.spec.ts:193:1 › pinch zoom is anchored at the pinch midpoint
+[164/306] [webkit-ipad] › e2e/canvas.spec.ts:224:1 › a stroke drawn after panning is stored in world coordinates
+[165/306] [webkit-ipad] › e2e/canvas.spec.ts:258:1 › touch is ignored while a pen stroke is in progress
+[166/306] [webkit-ipad] › e2e/canvas.spec.ts:286:1 › the wheel pans without zooming or drawing
+[167/306] [webkit-ipad] › e2e/canvas.spec.ts:297:1 › ctrl + wheel zooms in and out, clamped to 0.1–8
+[168/306] [webkit-ipad] › e2e/canvas.spec.ts:315:1 › ctrl + wheel zoom is anchored at the cursor
+[169/306] [webkit-ipad] › e2e/landing.spec.ts:21:1 › a first visit to / opens a new board, and a stroke drawn there survives a reload
+[170/306] [webkit-ipad] › e2e/landing.spec.ts:42:1 › after opening board B from the list, / opens board B
+[171/306] [webkit-ipad] › e2e/landing.spec.ts:70:1 › after deleting the last opened board, / shows the board list
+[172/306] [webkit-ipad] › e2e/landing.spec.ts:87:1 › 「‹ 白板列表」 goes back to the list
+[173/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:152:1 › select: lasso around a mark and stroke selects both and bbox contains the mark rect
+[174/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:169:1 › move: pen drag inside selection shifts stroke and mark by (+120, +60) under new ids
+[175/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:224:1 › undo/redo: one undo restores both stroke and mark; one redo moves both again
+[176/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:267:1 › resize: dragging se by (+W, +H) scales mark anchor to anchor + 2*(old - anchor) with t unchanged
+[177/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:302:1 › marks only: lasso around only a mark selects it (ids=[], markIds=[id]) and can move it
+[178/306] [webkit-ipad] › e2e/lasso-marks.spec.ts:349:1 › sync: moving a mark writes to video_marks and sync-status returns to 已同步
+[179/306] [webkit-ipad] › e2e/lasso.spec.ts:101:1 › a pen loop around a stroke selects only that stroke, with its bbox
+[180/306] [webkit-ipad] › e2e/lasso.spec.ts:113:1 › a new loop outside the selection box replaces the selection
+[181/306] [webkit-ipad] › e2e/lasso.spec.ts:121:1 › dragging the selection moves the stroke by the pointer delta; the other stroke is untouched
+[182/306] [webkit-ipad] › e2e/lasso.spec.ts:145:1 › the moved stroke survives a reload; the selection does not
+[183/306] [webkit-ipad] › e2e/lasso.spec.ts:163:1 › undo puts the original stroke back and clears the selection; redo moves it again
+[184/306] [webkit-ipad] › e2e/lasso.spec.ts:182:1 › zoomed to 2×, a 100 px drag of the selection moves it 50 world px
+[185/306] [webkit-ipad] › e2e/lasso.spec.ts:198:1 › a pen tap outside the selection box clears the selection and draws nothing
+[186/306] [webkit-ipad] › e2e/lasso.spec.ts:206:1 › Escape clears the selection
+[187/306] [webkit-ipad] › e2e/lasso.spec.ts:212:1 › tapping a tool button clears the selection
+[188/306] [webkit-ipad] › e2e/lasso.spec.ts:218:1 › colour and size buttons leave the selection and the strokes alone
+[189/306] [webkit-ipad] › e2e/lasso.spec.ts:228:1 › a loop around empty paper selects nothing and changes no stroke
+[190/306] [webkit-ipad] › e2e/lasso.spec.ts:237:1 › a stroke on a PDF page can be lassoed and moved; the pages do not move
+[191/306] [webkit-ipad] › e2e/lasso.spec.ts:263:1 › finger drawing off: one finger pans inside the selection, a pinch zooms, the selection stays
+[192/306] [webkit-ipad] › e2e/lasso.spec.ts:280:1 › finger drawing on: a one-finger loop selects, but a palm touch right after a pen event does not
+[193/306] [webkit-ipad] › e2e/lasso.spec.ts:296:1 › after a lasso move, sync returns to 已同步 with nothing pending
+[194/306] [webkit-ipad] › e2e/lasso.spec.ts:326:1 › resize: dragging the se handle by the box size doubles the stroke about its nw corner
+[195/306] [webkit-ipad] › e2e/lasso.spec.ts:348:1 › resize: dragging the nw handle halves the stroke and keeps the se corner in place
+[196/306] [webkit-ipad] › e2e/lasso.spec.ts:363:1 › resize: a stroke pair scales ×2 about the union corner, so the gap between them doubles
+[197/306] [webkit-ipad] › e2e/lasso.spec.ts:402:1 › resize: undo restores the original points and size; redo scales again; reload keeps it
+[198/306] [webkit-ipad] › e2e/lasso.spec.ts:433:1 › resize: a press 5 px inside the se corner starts a resize, not a move
+[199/306] [webkit-ipad] › e2e/lasso.spec.ts:446:1 › resize: a drag of zero distance on a handle changes nothing
+[200/306] [webkit-ipad] › e2e/lasso.spec.ts:459:1 › resize: a dot has no handles, so a drag where se would be moves the dot
+[201/306] [webkit-ipad] › e2e/lasso.spec.ts:481:1 › resize: with finger drawing off, a finger on the handle pans and does not resize
+[202/306] [webkit-ipad] › e2e/migration.spec.ts:15:1 › upgrades a version 2 database (native 20) to version 3 (native 30) with existing rows intact
+[203/306] [webkit-ipad] › e2e/minimap.spec.ts:41:1 › toggle: off by default, opens, survives reload, closes
+[204/306] [webkit-ipad] › e2e/minimap.spec.ts:66:1 › snapshot.viewport is the world rectangle on screen
+[205/306] [webkit-ipad] › e2e/minimap.spec.ts:76:1 › jump: tap the stroke on the minimap and the camera comes back to it
+[206/306] [webkit-ipad] › e2e/minimap.spec.ts:112:1 › drag: a touch drag on the minimap moves the camera steadily and adds no stroke
+[207/306] [webkit-ipad] › e2e/minimap.spec.ts:135:1 › no ink: a pen stroke on the minimap adds no stroke
+[208/306] [webkit-ipad] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at phone 390 × 844
+[209/306] [webkit-ipad] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at iPad Pro 11 portrait 834 × 1194
+[210/306] [webkit-ipad] › e2e/minimap.spec.ts:161:3 › layout: minimap clears the toolbar and chrome at iPad Pro 11 landscape 1194 × 834
+[211/306] [webkit-ipad] › e2e/minimap.spec.ts:181:1 › missing board: no minimap toggle or panel
+[212/306] [webkit-ipad] › e2e/palm.spec.ts:37:1 › off: a touch right after the pen lifts is a palm and does not pan
+[213/306] [webkit-ipad] › e2e/palm.spec.ts:48:1 › off: a touch after the palm window pans by the full distance
+[214/306] [webkit-ipad] › e2e/palm.spec.ts:66:1 › off: a hovering pen makes the next touch a palm
+[215/306] [webkit-ipad] › e2e/palm.spec.ts:82:1 › off: a resting palm that moves less than 8 px does not pan
+[216/306] [webkit-ipad] › e2e/palm.spec.ts:94:1 › on: a finger right after the pen draws nothing, a later finger draws
+[217/306] [webkit-ipad] › e2e/pdf-eraser.spec.ts:20:1 › eraser dragged over a page with no strokes leaves the page intact
+[218/306] [webkit-ipad] › e2e/pdf-eraser.spec.ts:38:1 › eraser removes a stroke drawn over a page but keeps the page
+[219/306] [webkit-ipad] › e2e/pdf-export.spec.ts:17:1 › export menu is absent on a board without PDFs
+[220/306] [webkit-ipad] › e2e/pdf-export.spec.ts:21:1 › exporting the imported PDF downloads two-pages-annotated.pdf
+[221/306] [webkit-ipad] › e2e/pdf.spec.ts:22:1 › import adds A4 and Letter pages stacked with a 24px gap, both rendered
+[222/306] [webkit-ipad] › e2e/pdf.spec.ts:41:1 › pen stroke over page 1 and the pages survive a reload
+[223/306] [webkit-ipad] › e2e/pdf.spec.ts:65:1 › one-finger touch drag over a page pans the camera and does not draw or move the page
+[224/306] [webkit-ipad] › e2e/pwa.spec.ts:3:1 › page links manifest and apple-touch-icon
+[225/306] [webkit-ipad] › e2e/pwa.spec.ts:9:1 › app shell renders offline after the service worker activates
+[226/306] [webkit-ipad] › e2e/selection.spec.ts:15:1 › the board screen and its canvas cannot be selected
+[227/306] [webkit-ipad] › e2e/selection.spec.ts:32:1 › touchstart and selectstart on the canvas are cancelled
+[228/306] [webkit-ipad] › e2e/selection.spec.ts:45:1 › double-clicking the board title selects no text
+[229/306] [webkit-ipad] › e2e/smoke.spec.ts:3:1 › app shell loads: the board list at #/ and a board at /
+[230/306] [webkit-ipad] › e2e/storage.spec.ts:17:1 › board list: __whiteboardStorage exists without __whiteboard and nothing is pending
+[231/306] [webkit-ipad] › e2e/storage.spec.ts:25:1 › freshly loaded board: nothing is pending; after drawing, writes settle back to 0
+[232/306] [webkit-ipad] › e2e/sync.spec.ts:5:1 › after signing in and drawing, sync reaches 已同步 with nothing pending
+[233/306] [webkit-ipad] › e2e/thumbnails.spec.ts:42:1 › a thumbnail below the fold stays pending until it is scrolled near
+[234/306] [webkit-ipad] › e2e/thumbnails.spec.ts:67:1 › a card reopened unchanged is drawn from memory, a changed one from storage
+[235/306] [webkit-ipad] › e2e/thumbnails.spec.ts:91:1 › erasing a stroke moves the board to the top and redraws its thumbnail
+[236/306] [webkit-ipad] › e2e/tools.spec.ts:64:1 › eraser removes only the crossed stroke, also after reload
+[237/306] [webkit-ipad] › e2e/tools.spec.ts:83:1 › undo after an erase restores the same points with a new id; redo removes it again
+[238/306] [webkit-ipad] › e2e/tools.spec.ts:101:1 › undoing the draw after undoing an erase removes the restored copy
+[239/306] [webkit-ipad] › e2e/tools.spec.ts:112:1 › keyboard shortcuts undo and redo
+[240/306] [webkit-ipad] › e2e/tools.spec.ts:127:1 › highlighter stroke is stored with its tool and chosen colour
+[241/306] [webkit-ipad] › e2e/tools.spec.ts:139:1 › a touch drag with the eraser selected erases nothing
+[242/306] [webkit-ipad] › e2e/tools.spec.ts:147:1 › an erase interrupted by pointercancel can still be undone
+[243/306] [webkit-ipad] › e2e/video-automark.spec.ts:106:1 › first stroke while playing places mark left of stroke; no gap adds none; after gap adds second mark
+[244/306] [webkit-ipad] › e2e/video-automark.spec.ts:155:1 › timestamp is sampled at pointerdown and rounded to 0.1 s
+[245/306] [webkit-ipad] › e2e/video-automark.spec.ts:178:1 › paused video: strokes before playing and after the idle gap while paused add no mark
+[246/306] [webkit-ipad] › e2e/video-automark.spec.ts:197:1 › toggle off prevents auto marks after the gap and stays off after reload
+[247/306] [webkit-ipad] › e2e/video-automark.spec.ts:235:1 › undo removes both the auto-marked stroke and its mark; redo restores both with new ids
+[248/306] [webkit-ipad] › e2e/video-automark.spec.ts:277:1 › eraser and lasso while playing add no mark and do not reset the idle gap
+[249/306] [webkit-ipad] › e2e/video-automark.spec.ts:316:1 › highlighter and finger touch (with finger drawing on) trigger auto marks and update idle time
+[250/306] [webkit-ipad] › e2e/video-automark.spec.ts:352:1 › tapping an existing mark while playing jumps without creating an auto mark or resetting idle state
+[251/306] [webkit-ipad] › e2e/video-marks.spec.ts:101:1 › ⏱: inserts a mark with rounded time, active videoId, and anchor inside viewport
+[252/306] [webkit-ipad] › e2e/video-marks.spec.ts:121:1 › ⏱: button is disabled until the player is ready
+[253/306] [webkit-ipad] › e2e/video-marks.spec.ts:134:1 › pen tap: jumps video to mark time, plays, and adds no stroke
+[254/306] [webkit-ipad] › e2e/video-marks.spec.ts:151:1 › mouse tap: jumps video to mark time, plays, and adds no stroke
+[255/306] [webkit-ipad] › e2e/video-marks.spec.ts:168:1 › touch tap: with 手指繪圖 off, seeks after palm wait and leaves camera unchanged
+[256/306] [webkit-ipad] › e2e/video-marks.spec.ts:191:1 › touch tap: with 手指繪圖 on seeks without drawing; palm window still rejects touch right after pen
+[257/306] [webkit-ipad] › e2e/video-marks.spec.ts:224:1 › collapsed panel: tapping a mark re-opens the panel, seeks, and plays
+[258/306] [webkit-ipad] › e2e/video-marks.spec.ts:245:1 › drag from a mark: pen drag by (+80, 0) in 8 steps adds 1 stroke and no new seek
+[259/306] [webkit-ipad] › e2e/video-marks.spec.ts:261:1 › lasso tool: tapping a mark does not jump the video
+[260/306] [webkit-ipad] › e2e/video-marks.spec.ts:276:1 › stacking: repeated ⏱ taps step down by 32 world px, capped at 10 moves
+[261/306] [webkit-ipad] › e2e/video-marks.spec.ts:298:1 › eraser: erasing across the mark removes it; undo restores with new id and same t/x/y; redo removes again
+[262/306] [webkit-ipad] › e2e/video-marks.spec.ts:327:1 › eraser: one sweep erasing a stroke and a mark undoes both in a single undo
+[263/306] [webkit-ipad] › e2e/video-marks.spec.ts:350:1 › undo ⏱: undo right after ⏱ removes the mark
+[264/306] [webkit-ipad] › e2e/video-marks.spec.ts:360:1 › reload: marks survive reload with the same t, x and y
+[265/306] [webkit-ipad] › e2e/video-marks.spec.ts:380:1 › removed video: mark stays in videoMarks and tapping it adds no seek
+[266/306] [webkit-ipad] › e2e/video-marks.spec.ts:424:1 › switching videos: tapping a mark of video 1 while video 2 is active switches player and seeks
+[267/306] [webkit-ipad] › e2e/video-marks.spec.ts:448:1 › zoom: after zooming to ~2x with ctrl + wheel, tapping the mark at its new screen position still seeks
+[268/306] [webkit-ipad] › e2e/video-marks.spec.ts:477:1 › sync: ⏱ pushes a POST write to video_marks and sync-status returns to 已同步
+[269/306] [webkit-ipad] › e2e/video.spec.ts:55:1 › open: toggle sits after minimap, opens panel, persists across reload, and closes
+[270/306] [webkit-ipad] › e2e/video.spec.ts:112:1 › layout: docks beside canvas in landscape and above in portrait without overlapping UI
+[271/306] [webkit-ipad] › e2e/video.spec.ts:147:1 › add and reload: pastes a YouTube link with start time, persists one row across reload
+[272/306] [webkit-ipad] › e2e/video.spec.ts:184:1 › bad link: shows alert and stores nothing
+[273/306] [webkit-ipad] › e2e/video.spec.ts:195:1 › unembeddable: shows alert and stores nothing
+[274/306] [webkit-ipad] › e2e/video.spec.ts:205:1 › two videos: video-select appears with 2 options, switches active video, and reload activates newest
+[275/306] [webkit-ipad] › e2e/video.spec.ts:241:1 › remove: tombstones the active video without confirmation and shows URL form when none left
+[276/306] [webkit-ipad] › e2e/video.spec.ts:269:1 › collapse: pauses playback and keeps the mounted player position while the board stays open
+[277/306] [webkit-ipad] › e2e/video.spec.ts:294:1 › lazy load: never requests the YouTube script when closed or without videos
+[278/306] [webkit-ipad] › e2e/video.spec.ts:322:1 › offline: script load failure shows status message while select and remove still work
+[279/306] [webkit-ipad] › e2e/video.spec.ts:355:1 › drawing: with the panel open, a pen stroke at the canvas centre adds 1 stroke
+[280/306] [webkit-ipad] › e2e/video.spec.ts:370:1 › sync: adding a video pushes a POST to videos and reaches 已同步
+[281/306] [webkit-ipad] › e2e/video.spec.ts:388:1 › missing board: no video panel toggle or panel
+[282/306] [webkit-ipad] › e2e/finger-draw.spec.ts:27:1 › first visit: finger drawing is on, toggle reflects it
+[283/306] [webkit-ipad] › e2e/finger-draw.spec.ts:33:1 › a pen stroke turns finger drawing off and it stays off after reload
+[284/306] [webkit-ipad] › e2e/finger-draw.spec.ts:59:1 › the user can turn it back on after a pen turned it off; the choice persists
+[285/306] [webkit-ipad] › e2e/finger-draw.spec.ts:49:1 › a mouse stroke does not turn finger drawing off
+[286/306] [webkit-ipad] › e2e/finger-draw.spec.ts:73:1 › a stored setting survives reload and is not overridden
+[287/306] [webkit-ipad] › e2e/finger-draw.spec.ts:83:1 › a broken localStorage is ignored
+[288/306] [webkit-ipad] › e2e/finger-draw.spec.ts:98:1 › on: a one-finger drag adds exactly one stroke and does not pan
+[289/306] [webkit-ipad] › e2e/finger-draw.spec.ts:110:1 › on: a finger draws with the highlighter
+[290/306] [webkit-ipad] › e2e/finger-draw.spec.ts:118:1 › on: a finger with the eraser erases a stroke
+[291/306] [webkit-ipad] › e2e/finger-draw.spec.ts:128:1 › on: two fingers moving apart zoom in and add no stroke
+[292/306] [webkit-ipad] › e2e/finger-draw.spec.ts:137:1 › on: a second finger during a finger stroke discards it, nothing is saved
+[293/306] [webkit-ipad] › e2e/finger-draw.spec.ts:163:1 › off: a one-finger drag pans and adds no stroke
+[294/306] [webkit-ipad] › e2e/finger-draw.spec.ts:174:1 › off: two fingers still pinch-zoom
+[295/306] [webkit-ipad] › e2e/finger-draw.spec.ts:183:1 › on: touch is still ignored while a pen stroke is in progress
+[296/306] [webkit-ipad] › e2e/finger-draw.spec.ts:198:1 › on: a second finger during a finger eraser gesture restores erased strokes, also after reload
+[297/306] [journey] › e2e/journeys/board.journey.ts:5:1 › Board: draw → pan → zoom → reload → rename
+[298/306] [journey] › e2e/journeys/finger-draw.journey.ts:5:1 › Finger drawing: turn on → draw → pinch-zoom
+[299/306] [journey] › e2e/journeys/lasso.journey.ts:5:1 › Lasso: select → move → resize → undo
+[300/306] [journey] › e2e/journeys/minimap.journey.ts:5:1 › Minimap: open → tap → jump there
+[301/306] [journey] › e2e/journeys/palm.journey.ts:6:1 › Palm: write with a palm down → no pan
+[302/306] [journey] › e2e/journeys/pdf.journey.ts:5:1 › PDF: import → annotate → reload → erase → pan
+[303/306] [journey] › e2e/journeys/sync.journey.ts:6:1 › Sync: draw signed out → sign in → synced
+[304/306] [journey] › e2e/journeys/video-automark.journey.ts:12:1 › Auto marks: write while playing → ▶ appears
+[305/306] [journey] › e2e/journeys/video-marks.journey.ts:11:1 › Video marks: ⏱ → write → tap → jump
+[306/306] [journey] › e2e/journeys/video.journey.ts:6:1 › Video: paste a link → plays beside notes
+  1 skipped
+  305 passed (4.5m)
+wrote /workspace/test-results/journeys-board.journey.ts--ec442-an-→-zoom-→-reload-→-rename-journey/journey.gif
+wrote /workspace/test-results/journeys-finger-draw.journ-6f9c0-turn-on-→-draw-→-pinch-zoom-journey/journey.gif
+wrote /workspace/test-results/journeys-lasso.journey.ts--1b84c-lect-→-move-→-resize-→-undo-journey/journey.gif
+wrote /workspace/test-results/journeys-minimap.journey.ts-Minimap-open-→-tap-→-jump-there-journey/journey.gif
+wrote /workspace/test-results/journeys-palm.journey.ts-P-c6dfa-e-with-a-palm-down-→-no-pan-journey/journey.gif
+wrote /workspace/test-results/journeys-pdf.journey.ts-PD-0b941-tate-→-reload-→-erase-→-pan-journey/journey.gif
+wrote /workspace/test-results/journeys-sync.journey.ts-S-e77f7-gned-out-→-sign-in-→-synced-journey/journey.gif
+wrote /workspace/test-results/journeys-video-automark.jo-bc3fd-e-while-playing-→-▶-appears-journey/journey.gif
+wrote /workspace/test-results/journeys-video-marks.journ-99854-arks-⏱-→-write-→-tap-→-jump-journey/journey.gif
+wrote /workspace/test-results/journeys-video.journey.ts--89d06-a-link-→-plays-beside-notes-journey/journey.gif
+stderr:
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Reports: evidence 20 in verify-2-reports/.
