@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { center, drawStroke, snapshot, touchDrag } from './helpers.ts'
+import { waitForSaved, center, drawStroke, snapshot, touchDrag } from './helpers.ts'
 
 // Issue #7: PDF import. UI hook: `import-pdf` is the file input (accept application/pdf).
 // snapshot().pdfPages: { id, pdfId, pageIndex, x, y, width, height, rendered }[]
@@ -50,6 +50,7 @@ test('pen stroke over page 1 and the pages survive a reload', async ({ page }) =
   await expect.poll(async () => (await snapshot(page)).strokes.length).toBe(1)
   const saved = await snapshot(page)
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!window.__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snapshot(page)).pdfPages.length).toBe(2)

@@ -47,12 +47,23 @@ async function queue(db: WhiteboardDB, table: SyncTable, rowIds: string[]): Prom
   await db.outbox.bulkAdd(rowIds.map((rowId) => ({ table, rowId, createdAt })))
 }
 
+let pendingWrites = 0
+
+/** The number of repository writes on the default database that have started and not yet settled. */
+export function pendingWriteCount(): number {
+  return pendingWrites
+}
+
 /** The repository over one Dexie database. Every write adds outbox entries in the same transaction. */
 export function createRepository(db: WhiteboardDB) {
   function trackWrite<T>(p: Promise<T>): Promise<T> {
-    if (db === defaultDb && localWriteListeners.size > 0) {
-      for (const listener of [...localWriteListeners]) listener(p)
+    if (db !== defaultDb) return p
+    pendingWrites += 1
+    const settle = () => {
+      pendingWrites -= 1
     }
+    p.then(settle, settle)
+    for (const listener of [...localWriteListeners]) listener(p)
     return p
   }
 
@@ -191,7 +202,16 @@ export function createRepository(db: WhiteboardDB) {
   }
 
   /** Stores the PDF and one locked page per size, stacked from the viewport origin, in one transaction. */
-  async function importPdf(
+  function importPdf(
+    boardId: string,
+    file: Blob & { name?: string },
+    pageSizes: PageSize[],
+    viewportOrigin: { x: number; y: number },
+  ): Promise<PdfPage[]> {
+    return trackWrite(importPdfUntracked(boardId, file, pageSizes, viewportOrigin))
+  }
+
+  async function importPdfUntracked(
     boardId: string,
     file: Blob & { name?: string },
     pageSizes: PageSize[],

@@ -17,6 +17,8 @@ declare global {
   interface Window {
     /** Read-only app state for e2e tests. Later issues extend this object. */
     __whiteboard?: WhiteboardDebug
+    /** Local storage state for e2e tests, installed at startup on every route. */
+    __whiteboardStorage?: { pendingWrites(): number }
   }
 }
 

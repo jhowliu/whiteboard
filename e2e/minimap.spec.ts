@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
-import { drawStroke, pointer, type PointerInit, snapshot, type Snapshot, wheel } from './helpers.ts'
+import { waitForSaved, drawStroke, pointer, type PointerInit, snapshot, type Snapshot, wheel } from './helpers.ts'
 
 // Issue #34: minimap. Toggle `minimap-toggle` (aria-pressed) in the top-right chrome pill; the panel is
 // `minimap` (a canvas). Open state persists in localStorage `whiteboard:minimap` ('1' / '0').
@@ -50,6 +50,7 @@ test('toggle: off by default, opens, survives reload, closes', async ({ page }) 
   expect((await snap(page)).minimap).not.toBeNull()
   expect(await page.evaluate(() => localStorage.getItem('whiteboard:minimap'))).toBe('1')
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('minimap')).toBeVisible()
@@ -180,6 +181,7 @@ for (const size of sizes) {
 test('missing board: no minimap toggle or panel', async ({ page }) => {
   await openBoard(page)
   await expect(page.getByTestId('minimap-toggle')).toBeVisible()
+  await waitForSaved(page)
   await page.goto('/#/board/does-not-exist')
   await expect(page.locator('.board-missing')).toBeVisible()
   await expect(page.getByTestId('minimap-toggle')).toHaveCount(0)

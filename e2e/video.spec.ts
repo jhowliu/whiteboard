@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 import { mockYouTube } from './fake-youtube.ts'
-import { center, drawStroke, snapshot, type Snapshot } from './helpers.ts'
+import { waitForSaved, center, drawStroke, snapshot, type Snapshot } from './helpers.ts'
 import { mockSupabase, signInThroughDialog } from './mock-supabase.ts'
 
 // Issue #45: docked video panel on the board screen.
@@ -87,6 +87,7 @@ test('open: toggle sits after minimap, opens panel, persists across reload, and 
   const openStored = await page.evaluate(() => localStorage.getItem('whiteboard:videoPanel'))
   expect(openStored).not.toBeNull()
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(panel).toBeVisible()
@@ -101,6 +102,7 @@ test('open: toggle sits after minimap, opens panel, persists across reload, and 
   const closedStored = await page.evaluate(() => localStorage.getItem('whiteboard:videoPanel'))
   expect(closedStored).not.toBe(openStored)
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(panel).toBeHidden()
@@ -163,6 +165,7 @@ test('add and reload: pastes a YouTube link with start time, persists one row ac
   await expect(page.getByTestId('video-select')).toBeHidden()
 
   // Reload: panel stays open with the same video and still exactly one stored row with the same id.
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('video-panel')).toBeVisible()
@@ -228,6 +231,7 @@ test('two videos: video-select appears with 2 options, switches active video, an
   await expect.poll(async () => (await snap(page)).video.activeId).toBe(firstId)
 
   // Opening a board activates the most recently created live video.
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('fake-youtube')).toHaveAttribute('data-video-id', 'jNQXAC9IVRw')
@@ -255,6 +259,7 @@ test('remove: tombstones the active video without confirmation and shows URL for
   expect((await snap(page)).video.activeId).toBeNull()
   await expect(page.getByTestId('video-url')).toBeVisible()
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('video-url')).toBeVisible()
@@ -306,6 +311,7 @@ test('lazy load: never requests the YouTube script when closed or without videos
   // Closing the panel and reloading a board that has a video does not load the script while closed.
   await page.getByTestId('video-panel-toggle').click()
   await expect(page.getByTestId('video-panel')).toBeHidden()
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snap(page)).video.videos.length).toBe(1)
@@ -329,6 +335,7 @@ test('offline: script load failure shows status message while select and remove 
 
   // Simulate offline failure of the YouTube IFrame API script on reload.
   await page.route('https://www.youtube.com/iframe_api', (route) => route.abort())
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
 
@@ -381,6 +388,7 @@ test('sync: adding a video pushes a POST to videos and reaches 已同步', async
 test('missing board: no video panel toggle or panel', async ({ page }) => {
   await openBoard(page)
   await expect(page.getByTestId('video-panel-toggle')).toBeVisible()
+  await waitForSaved(page)
   await page.goto('/#/board/does-not-exist')
   await expect(page.locator('.board-missing')).toBeVisible()
   await expect(page.getByTestId('video-panel-toggle')).toHaveCount(0)

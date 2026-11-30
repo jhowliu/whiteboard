@@ -1,7 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import { YOUTUBE_IFRAME_API } from '../src/video/youtube.ts'
 import { mockYouTube } from './fake-youtube.ts'
-import { boardBox, drawStroke, PALM_WINDOW_MS, pointer, snapshot, wheel, type PointerInit, type Snapshot } from './helpers.ts'
+import { waitForSaved, boardBox, drawStroke, PALM_WINDOW_MS, pointer, snapshot, wheel, type PointerInit, type Snapshot } from './helpers.ts'
 import { mockSupabase, signInThroughDialog } from './mock-supabase.ts'
 
 // Issue #46: video timestamp marks.
@@ -123,6 +123,7 @@ test('⏱: button is disabled until the player is ready', async ({ page }) => {
 
   // Block the YouTube API script on reload so the player cannot become ready while controls are shown.
   await page.route(YOUTUBE_IFRAME_API, (route) => route.abort())
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('video-panel')).toBeVisible()
@@ -366,6 +367,7 @@ test('reload: marks survive reload with the same t, x and y', async ({ page }) =
   await expect.poll(async () => (await snap(page)).videoMarks.length).toBe(2)
   const before = (await snap(page)).videoMarks
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snap(page)).videoMarks.length).toBe(2)

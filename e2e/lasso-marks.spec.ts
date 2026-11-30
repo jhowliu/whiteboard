@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import { mockYouTube } from './fake-youtube.ts'
 import {
+  waitForSaved,
   boardBox,
   drawStroke,
   PALM_WINDOW_MS,
@@ -205,6 +206,7 @@ test('move: pen drag inside selection shifts stroke and mark by (+120, +60) unde
   expect(after.selection?.markIds).toEqual([movedMark.id])
 
   // Survives reload; selection clears on reload.
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!window.__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snap(page)).videoMarks.length).toBe(1)

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { PALM_WINDOW_MS, boardBox, center, drawStroke, pinch, pointer, snapshot, touchDrag, wheel, type PointerInit, type Snapshot } from './helpers.ts'
+import { waitForSaved, PALM_WINDOW_MS, boardBox, center, drawStroke, pinch, pointer, snapshot, touchDrag, wheel, type PointerInit, type Snapshot } from './helpers.ts'
 import { mockSupabase, signInThroughDialog } from './mock-supabase.ts'
 
 // Issue #35: lasso tool. Toolbar button `tool-lasso` (aria-label 套索). Selection is read from
@@ -150,6 +150,7 @@ test('the moved stroke survives a reload; the selection does not', async ({ page
   const movedId = saved.selection!.ids[0]!
   const movedPoints = saved.strokes.find((s) => s.id === movedId)!.points
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!window.__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snap(page)).strokes.length).toBe(2)
@@ -420,6 +421,7 @@ test('resize: undo restores the original points and size; redo scales again; rel
   expect(redone.points).toEqual(scaled.points)
   expect(redone.size).toBe(scaled.size)
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!window.__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snap(page)).strokes.length).toBe(2)
