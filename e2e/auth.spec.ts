@@ -2,6 +2,7 @@
 // VITE_SUPABASE_URL (http://127.0.0.1:54321) and anon key via
 // playwright.config.ts `webServer.env`; every `/auth/v1/*` call is mocked here.
 import { expect, test, type Page, type Request } from '@playwright/test'
+import { waitForSaved } from './helpers.ts'
 
 const EMAIL = 'pencil@example.com'
 const CODE = '123456'
@@ -109,6 +110,7 @@ test('sign in with an email code, stay signed in after reload, then sign out', a
   await expect(header.getByRole('button', { name: '登入' })).toHaveCount(0)
   await expect(page.getByRole('dialog')).toHaveCount(0)
 
+  await waitForSaved(page)
   await page.reload()
   await expect(header.getByText(EMAIL)).toBeVisible()
   await expect(header.getByRole('button', { name: '登出' })).toBeVisible()
@@ -122,6 +124,7 @@ test('sign in with an email code, stay signed in after reload, then sign out', a
   await expect(header.getByRole('button', { name: '登出' })).toHaveCount(0)
 
   // Signed out for good: a reload does not bring the session back.
+  await waitForSaved(page)
   await page.reload()
   await expect(header.getByRole('button', { name: '登入' })).toBeVisible()
   await expect(header.getByText(EMAIL)).toHaveCount(0)

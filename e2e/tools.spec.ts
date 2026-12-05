@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { waitForSaved } from './helpers.ts'
 
 // Issue #6: highlighter, colour/size, stroke eraser, undo/redo.
 // Toolbar hooks (data-testid): tool-pen / tool-highlighter / tool-eraser,
@@ -73,6 +74,7 @@ test('eraser removes only the crossed stroke, also after reload', async ({ page 
   const after = await snap(page)
   expect(after.strokes.map((s) => s.id)).toEqual([before.strokes[1]!.id])
 
+  await waitForSaved(page)
   await page.reload()
   const reloaded = await snap(page)
   expect(reloaded.strokes.map((s) => s.id)).toEqual([before.strokes[1]!.id])

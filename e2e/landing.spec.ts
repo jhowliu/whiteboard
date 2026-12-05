@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { center, drawStroke, snapshot } from './helpers.ts'
+import { waitForSaved, center, drawStroke, snapshot } from './helpers.ts'
 
 // Issue #21: `/` opens a saved board instead of an unsaved scratch canvas.
 // - `/` opens the last opened board (localStorage `whiteboard:lastBoardId`); on a first visit
@@ -28,10 +28,12 @@ test('a first visit to / opens a new board, and a stroke drawn there survives a 
   await expect.poll(async () => (await snapshot(page)).strokes.length).toBe(1)
   const drawn = await snapshot(page)
 
+  await waitForSaved(page)
   await page.reload()
   await expect.poll(async () => (await snapshot(page).catch(() => null))?.strokes.length).toBe(1)
   expect((await snapshot(page)).strokes.map((s) => s.id)).toEqual(drawn.strokes.map((s) => s.id))
 
+  await waitForSaved(page)
   await page.goto('/')
   await expect.poll(async () => (await snapshot(page).catch(() => null))?.boardId).toBe(id)
   expect((await snapshot(page)).strokes).toHaveLength(1)
@@ -52,6 +54,7 @@ test('after opening board B from the list, / opens board B', async ({ page }) =>
   await page.getByTestId('open-board').nth(1).click()
   expect(await openedBoardId(page)).toBe(a)
 
+  await waitForSaved(page)
   await page.goto('/')
   await expect.poll(async () => (await snapshot(page).catch(() => null))?.boardId).toBe(a)
 
@@ -59,6 +62,7 @@ test('after opening board B from the list, / opens board B', async ({ page }) =>
   await page.getByTestId('back-to-list').click()
   await page.getByRole('button', { name: '開啟「未命名白板」' }).first().click()
   expect(await openedBoardId(page)).toBe(b)
+  await waitForSaved(page)
   await page.goto('/')
   await expect.poll(async () => (await snapshot(page).catch(() => null))?.boardId).toBe(b)
 })
@@ -74,6 +78,7 @@ test('after deleting the last opened board, / shows the board list', async ({ pa
   await item.getByTestId('delete-board').click()
   await expect(page.getByTestId('board-item')).toHaveCount(0)
 
+  await waitForSaved(page)
   await page.goto('/')
   await expect(page.getByTestId('board-list')).toBeVisible()
   await expect(page.getByTestId('board-root')).toHaveCount(0)

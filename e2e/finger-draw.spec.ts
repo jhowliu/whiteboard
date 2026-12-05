@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { drawStroke, pinch, pointer, snapshot, touchDrag, type Snapshot } from './helpers.ts'
+import { waitForSaved, drawStroke, pinch, pointer, snapshot, touchDrag, type Snapshot } from './helpers.ts'
 
 // Issue #25: 「手指繪圖」 toggle (data-testid="finger-draw", aria-pressed).
 // snapshot().fingerDraw is a boolean. Default on until the first pen pointer.
@@ -39,6 +39,7 @@ test('a pen stroke turns finger drawing off and it stays off after reload', asyn
   await expect.poll(async () => (await snap(page)).fingerDraw).toBe(false)
   await expect(page.getByTestId('finger-draw')).toHaveAttribute('aria-pressed', 'false')
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   expect((await snap(page)).fingerDraw).toBe(false)
@@ -63,6 +64,7 @@ test('the user can turn it back on after a pen turned it off; the choice persist
   ])
   await expect.poll(async () => (await snap(page)).fingerDraw).toBe(false)
   await setFingerDraw(page, true)
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   expect((await snap(page)).fingerDraw).toBe(true)
@@ -71,6 +73,7 @@ test('the user can turn it back on after a pen turned it off; the choice persist
 test('a stored setting survives reload and is not overridden', async ({ page }) => {
   await openBoard(page)
   await setFingerDraw(page, false)
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   expect((await snap(page)).fingerDraw).toBe(false)
@@ -150,6 +153,7 @@ test('on: a second finger during a finger stroke discards it, nothing is saved',
   await expect.poll(async () => (await snap(page)).camera.zoom).toBeGreaterThan(before.camera.zoom)
   expect((await snap(page)).strokes).toEqual([])
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await page.waitForTimeout(300)
@@ -217,6 +221,7 @@ test('on: a second finger during a finger eraser gesture restores erased strokes
   await expect.poll(async () => (await snap(page)).strokes.length).toBe(1)
   expect((await snap(page)).strokes.map((s) => s.id)).toEqual(before.strokes.map((s) => s.id))
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await page.waitForTimeout(300)

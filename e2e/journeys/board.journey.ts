@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { center, pacedPenStroke, pause, pinch, snapshot, touchDrag } from '../helpers.ts'
+import { center, pacedPenStroke, pause, pinch, snapshot, touchDrag, waitForSaved } from '../helpers.ts'
 
 // Journey: / opens a new board → draw → pan → pinch-zoom → reload → ‹ 白板列表 → rename from the card menu.
 test('Board: draw → pan → zoom → reload → rename', async ({ page }) => {
@@ -29,6 +29,7 @@ test('Board: draw → pan → zoom → reload → rename', async ({ page }) => {
   expect((await snapshot(page)).strokes).toHaveLength(2)
   await pause(page)
 
+  await waitForSaved(page)
   await page.reload()
   await expect.poll(async () => (await snapshot(page).catch(() => null))?.strokes.length).toBe(2)
   const after = await snapshot(page)

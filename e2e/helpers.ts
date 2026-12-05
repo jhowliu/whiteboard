@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 // Shared pointer helpers for e2e specs and journeys. Input is simulated with
 // synthetic PointerEvents / WheelEvents dispatched on the canvas at a screen point.
@@ -201,3 +201,16 @@ export const pause = (page: Page, ms = 500) => page.waitForTimeout(ms)
 
 /** Mirrors `PALM_WINDOW_MS` in src/engine/engine.ts: a touch this soon after any pen event is ignored as a palm. */
 export const PALM_WINDOW_MS = 500
+
+/** Waits until every local IndexedDB write has committed. Call before a reload or a new-document goto. */
+export async function waitForSaved(page: Page): Promise<void> {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __whiteboardStorage?: { pendingWrites(): number } }).__whiteboardStorage?.pendingWrites() ??
+          -1,
+      ),
+    )
+    .toBe(0)
+}

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { boardBox, pointer, type PointerInit } from './helpers.ts'
+import { waitForSaved, boardBox, pointer, type PointerInit } from './helpers.ts'
 
 // Issue #5: board list + local persistence. Expected UI hooks (data-testid):
 //   board-list, new-board (button), board-item (one per board; contains its title),
@@ -46,6 +46,7 @@ test('create a board, draw two strokes, reload: same strokes', async ({ page }) 
   expect(before.strokes).toHaveLength(2)
   expect(page.url()).toContain(`#/board/${before.boardId}`)
 
+  await waitForSaved(page)
   await page.reload()
   const after = await snap(page)
   expect(after.boardId).toBe(before.boardId)
@@ -64,6 +65,7 @@ test('rename and delete a board; deletion survives reload', async ({ page }) => 
   await page.getByTestId('rename-input').fill('Physics')
   await page.getByTestId('rename-input').press('Enter')
   await expect(page.getByTestId('board-item').first()).toContainText('Physics')
+  await waitForSaved(page)
   await page.reload()
   await expect(page.getByTestId('board-item')).toHaveCount(1)
   await expect(page.getByTestId('board-item').first()).toContainText('Physics')
@@ -72,6 +74,7 @@ test('rename and delete a board; deletion survives reload', async ({ page }) => 
   await page.getByTestId('board-item').first().getByTestId('board-menu').click()
   await page.getByTestId('board-item').first().getByTestId('delete-board').click()
   await expect(page.getByTestId('board-item')).toHaveCount(0)
+  await waitForSaved(page)
   await page.reload()
   await expect(page.getByTestId('board-list')).toBeVisible()
   await expect(page.getByTestId('board-item')).toHaveCount(0)
@@ -84,13 +87,16 @@ test('strokes on one board do not appear on another', async ({ page }) => {
   const first = await snap(page)
   expect(first.strokes).toHaveLength(1)
 
+  await waitForSaved(page)
   await page.goto('/#/')
   await newBoard(page)
   const second = await snap(page)
   expect(second.boardId).not.toBe(first.boardId)
   expect(second.strokes).toHaveLength(0)
 
+  await waitForSaved(page)
   await page.goto(`/#/board/${first.boardId}`)
+  await waitForSaved(page)
   await page.reload()
   expect((await snap(page)).strokes.map((s) => s.id)).toEqual(first.strokes.map((s) => s.id))
 })

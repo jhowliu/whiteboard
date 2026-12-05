@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { center, pacedPenStroke, pause, snapshot, touchDrag } from '../helpers.ts'
+import { center, pacedPenStroke, pause, snapshot, touchDrag, waitForSaved } from '../helpers.ts'
 
 // Journey: new board → import PDF → pages render → annotate → reload → erase → pan over the pages.
 test('PDF: import → annotate → reload → erase → pan', async ({ page }) => {
@@ -23,6 +23,7 @@ test('PDF: import → annotate → reload → erase → pan', async ({ page }) =
   await expect.poll(async () => (await snapshot(page)).strokes.length).toBe(1)
   await pause(page)
 
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!window.__whiteboard?.snapshot().boardId)
   await expect.poll(async () => (await snapshot(page)).pdfPages.length).toBe(2)

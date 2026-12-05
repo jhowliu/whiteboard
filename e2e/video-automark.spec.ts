@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 import { markWidth } from '../src/engine/videoMark.ts'
 import { AUTO_MARK_IDLE_MS } from '../src/video/autoMark.ts'
 import { mockYouTube } from './fake-youtube.ts'
-import { boardBox, drawStroke, PALM_WINDOW_MS, pointer, snapshot, type PointerInit, type Snapshot } from './helpers.ts'
+import { waitForSaved, boardBox, drawStroke, PALM_WINDOW_MS, pointer, snapshot, type PointerInit, type Snapshot } from './helpers.ts'
 
 // Issue #47: automatic timestamp marks while the video plays.
 // - Toggle: data-testid="video-auto-mark", aria-label="自動時間戳", aria-pressed, localStorage "whiteboard:videoAutoMark" (default on).
@@ -218,6 +218,7 @@ test('toggle off prevents auto marks after the gap and stays off after reload', 
   expect((await snap(page)).videoMarks).toHaveLength(1)
 
   // Reload: toggle remains off and a fresh first stroke while playing adds no mark.
+  await waitForSaved(page)
   await page.reload()
   await page.waitForFunction(() => !!(window as any).__whiteboard?.snapshot().boardId)
   await expect(page.getByTestId('fake-youtube')).toBeVisible()

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
-import { center, drawStroke, snapshot } from './helpers.ts'
+import { waitForSaved, center, drawStroke, snapshot } from './helpers.ts'
 
 // Issue #33: board list thumbnails are lazy and cached in memory.
 // Expected UI hooks (data-testid): board-list, new-board, back-to-list, board-root, board-item (one per
@@ -49,6 +49,7 @@ test('a thumbnail below the fold stays pending until it is scrolled near', async
   await expect(page.getByTestId('board-item')).toHaveCount(16)
 
   // Empty the in-memory cache: a reload drops it.
+  await waitForSaved(page)
   await page.reload()
   await expect(page.getByTestId('board-item')).toHaveCount(16)
 
